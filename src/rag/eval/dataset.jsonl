@@ -1,0 +1,6 @@
+{"question": "How many days of paid time off do full-time employees get per year?", "expected_source": "acme_pto_policy.md", "must_contain": ["20"]}
+{"question": "How many unused PTO days can be carried over into the next year?", "expected_source": "acme_pto_policy.md", "must_contain": ["5"]}
+{"question": "What is the minimum password length required by the security policy?", "expected_source": "acme_security.md", "must_contain": ["14"]}
+{"question": "How often must passwords be rotated?", "expected_source": "acme_security.md", "must_contain": ["90"]}
+{"question": "What is the daily meal allowance for business travel?", "expected_source": "acme_expenses.md", "must_contain": ["50"]}
+{"question": "When is a receipt required for an expense?", "expected_source": "acme_expenses.md", "must_contain": ["25"]}

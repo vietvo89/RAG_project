@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-service"
+version = "1.0.0"
+description = "Production-grade agentic RAG service on LangGraph (closed or local models)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "langgraph>=0.2.60,<2",
+  "langgraph-checkpoint-postgres>=2.0.0,<3",
+  "langchain-core>=0.3.30,<2",
+  "langchain-anthropic>=0.3.0,<2",
+  "langchain-openai>=0.2.14,<2",
+  "langchain-text-splitters>=0.3.0,<2",
+  "qdrant-client>=1.12.0,<2",
+  "psycopg[binary,pool]>=3.2.0,<4",
+  "fastapi>=0.115.0,<1",
+  "uvicorn[standard]>=0.30.0,<1",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.4,<3",
+  "httpx>=0.27,<1",
+  "tenacity>=8.5,<10",
+  "prometheus-client>=0.20,<1",
+]
+
+[project.optional-dependencies]
+# Open/local models: dense embeddings, BM25 sparse vectors, cross-encoder reranker.
+local = ["fastembed>=0.4.0,<1"]
+# PDF ingestion.
+pdf = ["pypdf>=4.0,<6"]
+# Streamlit chat UI (src/rag/ui/app.py).
+ui = ["streamlit>=1.37,<2"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "fastembed>=0.4.0,<1",
+  "pypdf>=4.0,<6",
+  "streamlit>=1.37,<2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/rag/graph/prompts.py" = ["E501"]  # prompt prose is intentionally long
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
