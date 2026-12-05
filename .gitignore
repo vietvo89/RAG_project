@@ -13,3 +13,14 @@ dist/
 .claude/
 debug.json
 papers/
+
+# Private notes (not for the public repo)
+PROJECT_NOTES.md
+CLAUDE.md
+
+# Secrets
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
