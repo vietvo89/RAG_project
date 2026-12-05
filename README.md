@@ -450,6 +450,11 @@ Type a question in the box at the bottom and press Enter. Each answer shows:
 - **Retrieved context:** the exact chunks sent to the model. Open this when an answer looks wrong.
 - **Agent steps:** the stages that ran.
 
+![Streamlit GUI answering a question about the Transformer-Squared paper, with a grounded answer,
+sources, and the model set to local qwen2.5:7b-instruct](assess/GUI_demo.png)
+
+*Example: a grounded answer with citations, using the local `qwen2.5:7b-instruct` model.*
+
 Use **New conversation** in the sidebar to start a fresh thread. Follow-up questions in the same
 thread keep their context.
 
